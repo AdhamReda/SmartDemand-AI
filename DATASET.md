@@ -160,7 +160,7 @@ The resulting DataFrame is named `train_features`.
 | Property | Value |
 |---|---:|
 | Rows | 3,000,888 |
-| Columns | 23 |
+| Columns | 21 |
 | Unique IDs | 3,000,888 |
 | Duplicate date-store-family combinations | 0 |
 

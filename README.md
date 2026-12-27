@@ -98,7 +98,7 @@ The project is being developed incrementally, with an emphasis on understanding 
 
 The initial exploration and consolidation stages have been completed.
 
-The consolidated training dataset currently contains 3,000,888 records and 23 columns, combining sales information with transaction data, oil prices, store metadata, and holiday-related features.
+The consolidated training dataset currently contains 3,000,888 records and 21 columns, combining sales information with transaction data, oil prices, store metadata, and holiday-related features.
 
 The next stage focuses on feature engineering and preparing the dataset for time-series forecasting.
 
