@@ -28,6 +28,45 @@ For a detailed explanation of the dataset, its files, and columns, see [DATASET.
 
 **Dataset source:** [Kaggle – Store Sales: Time Series Forecasting](<https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data>)
 
+## Results
+
+The goal is to forecast daily sales 16 days ahead, for each store and product family.
+
+**LightGBM reduced the average error (RMSE) by about 45% compared with a simple baseline.** The baseline predicts each day's sales using a 7-day average of sales from at least 16 days earlier.
+
+To check that the result wasn't luck, I tested on three separate 16-day periods. Each time, a new model was trained only on data from before the test period.
+
+| Test period (2017) | Baseline RMSE | LightGBM RMSE | Error reduction |
+| --- | --- | --- | --- |
+| 29 June – 14 July | 428.10 | 211.67 | 51% |
+| 15 July – 30 July | 413.08 | 229.81 | 44% |
+| 31 July – 15 August | 328.12 | 207.40 | 37% |
+| **Average** | **389.77** | **216.29** | **45%** |
+
+### Model comparison
+
+All models below were tested on the same period, 31 July – 15 August 2017. Lower RMSE is better.
+
+| Model | RMSE | R² |
+| --- | --- | --- |
+| Baseline (7-day average) | 328.12 | – |
+| Linear Regression | 279.20 | 0.950 |
+| LightGBM, 12 features | 274.15 | 0.952 |
+| **LightGBM, with store and product family added, and more trees** | **207.40** | **0.972** |
+
+### Observations
+
+- **Past sales matter most.** Sales from 21 days earlier and the 7-day average were the two most important features.
+- **Everyday food is the easiest to forecast.** For PRODUCE, GROCERY I and DAIRY, the average error is only 9–11% of average sales.
+- **Some families are hard to forecast.** For SCHOOL AND OFFICE SUPPLIES, the average error is about 91% of average sales, so those forecasts shouldn't be relied on.
+
+### Limitations
+
+- All three test periods are in summer 2017, so the model hasn't been tested on busy seasons such as Christmas.
+- The model settings were chosen using the last test period, so that score may be slightly optimistic.
+
+See the [model training and evaluation notebook](notebooks/03_model_training_and_evaluation.ipynb) for the full work.
+
 ## Project Objectives
 
 - Perform exploratory data analysis (EDA) to understand sales patterns and distributions.
@@ -46,7 +85,7 @@ For a detailed explanation of the dataset, its files, and columns, see [DATASET.
 | Programming | Python |
 | Data manipulation | Pandas, NumPy |
 | Data visualization | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn |
+| Machine Learning | Scikit-learn, LightGBM |
 | Data storage | CSV, Parquet |
 | Development | Jupyter Notebook, VS Code |
 | Version control | Git, GitHub |
@@ -67,8 +106,6 @@ SmartDemand-AI/
 │   ├── 02_feature_engineering.ipynb
 │   └── 03_model_training_and_evaluation.ipynb
 │
-├── src/                     # Reusable Python modules
-│
 ├── README.md
 ├── DATASET.md
 ├── requirements.txt
@@ -83,10 +120,10 @@ The project is being developed incrementally, with an emphasis on understanding 
 
 - [x] Dataset exploration and initial analysis
 - [x] Data consolidation and integration
-- [ ] Feature engineering
-- [ ] Data preprocessing and preparation
-- [ ] Machine learning model development
-- [ ] Model evaluation and comparison
+- [x] Feature engineering
+- [x] Data preprocessing and preparation
+- [x] Machine learning model development
+- [x] Model evaluation and comparison
 - [ ] Forecast visualization dashboard
 - [ ] API development
 - [ ] Experiment tracking and model management
@@ -94,13 +131,13 @@ The project is being developed incrementally, with an emphasis on understanding 
 
 ## Current Status
 
-**Current phase: Data Exploration and Consolidation Completed**
+**Current phase: Model Training and Evaluation Completed**
 
-The initial exploration and consolidation stages have been completed.
+The data has been explored and consolidated, features have been created, and the models have been trained and compared on three separate time periods.
 
-The consolidated training dataset currently contains 3,000,888 records and 21 columns, combining sales information with transaction data, oil prices, store metadata, and holiday-related features.
+The consolidated dataset contains 3,000,888 records and 21 columns. After adding the features and removing rows without enough sales history, the modelling dataset contains 2,961,684 records and 25 columns.
 
-The next stage focuses on feature engineering and preparing the dataset for time-series forecasting.
+The next stage is to create forecasts for the Kaggle test period (16–31 August 2017), followed by a dashboard to visualize them.
 
 ## Project Philosophy
 
